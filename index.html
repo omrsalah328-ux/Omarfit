@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Omarfit</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Using Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <h1 class="splash-logo">Omarfit</h1>
+    </div>
+
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Omarfit</h1>
+            <div class="user-avatar">
+                <ion-icon name="person-circle-outline"></ion-icon>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+
+        <!-- HOME SECTION -->
+        <section id="home-section" class="active-section">
+            <div class="welcome-banner">
+                <h2>Welcome Back, <span class="highlight">Omar!</span></h2>
+            </div>
+
+            <div class="section-title">
+                <h3>Quick Actions</h3>
+            </div>
+            <div class="cards-container">
+                <div class="card workout-card">
+                    <div class="card-icon"><ion-icon name="barbell"></ion-icon></div>
+                    <div class="card-info">
+                        <h4>Strength</h4>
+                        <p>12 Exercises</p>
+                    </div>
+                </div>
+                <div class="card workout-card">
+                    <div class="card-icon"><ion-icon name="bicycle"></ion-icon></div>
+                    <div class="card-info">
+                        <h4>Cycling</h4>
+                        <p>15 km goal</p>
+                    </div>
+                </div>
+                <div class="card workout-card">
+                    <div class="card-icon"><ion-icon name="water"></ion-icon></div>
+                    <div class="card-info">
+                        <h4>Swimming</h4>
+                        <p>30 mins</p>
+                    </div>
+                </div>
+                <div class="card workout-card">
+                    <div class="card-icon"><ion-icon name="football"></ion-icon></div>
+                    <div class="card-info">
+                        <h4>Football</h4>
+                        <p>Training</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h3>Today's Plan</h3>
+            </div>
+            <div class="daily-plan">
+                <div class="plan-item">
+                    <div class="time">06:00 PM</div>
+                    <div class="details">
+                        <h4>Gym Session</h4>
+                        <p>Chest & Triceps</p>
+                    </div>
+                    <div class="status pending"></div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h3>Weekly Progress</h3>
+            </div>
+            <button id="view-report-btn" class="primary-btn">View Weekly Report</button>
+        </section>
+
+        <!-- RUN FIT SECTION -->
+        <section id="run-section" class="hidden-section">
+            <div class="run-header">
+                <h2>Run Fit</h2>
+                <p>Ready to beat your record?</p>
+            </div>
+
+            <div class="run-display">
+                <div class="timer-circle">
+                    <span id="run-timer">00:00:00</span>
+                    <p>DURATION</p>
+                </div>
+
+                <div class="run-stats">
+                    <div class="stat">
+                        <ion-icon name="flame"></ion-icon>
+                        <span id="calories">0</span>
+                        <p>KCAL</p>
+                    </div>
+                    <div class="stat">
+                        <ion-icon name="speedometer"></ion-icon>
+                        <span id="distance">0.00</span>
+                        <p>KM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="run-controls">
+                <button id="start-run-btn" class="action-btn start">START</button>
+                <button id="stop-run-btn" class="action-btn stop hidden">STOP</button>
+            </div>
+        </section>
+
+        <!-- BMI CALCULATOR SECTION -->
+        <section id="bmi-section" class="hidden-section">
+            <div class="bmi-header">
+                <h2>BMI Calculator</h2>
+                <p>Check your body mass index</p>
+            </div>
+
+            <div class="bmi-form">
+                <div class="input-group">
+                    <label>Height (cm)</label>
+                    <input type="number" id="height-input" placeholder="175">
+                </div>
+                <div class="input-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight-input" placeholder="70">
+                </div>
+
+                <button id="calculate-bmi-btn" class="primary-btn">Calculate BMI</button>
+            </div>
+
+            <div id="bmi-result" class="bmi-result hidden">
+                <div class="score-circle">
+                    <span id="bmi-value">--</span>
+                </div>
+                <h3 id="bmi-category">Normal</h3>
+                <p id="bmi-message">Keep up the good work!</p>
+            </div>
+        </section>
+
+        <!-- HYDRATION SECTION -->
+        <section id="hydration-section" class="hidden-section">
+            <div class="hydration-header">
+                <h2>Hydration</h2>
+                <p>Stay hydrated, stay fit.</p>
+            </div>
+
+            <div class="hydration-display">
+                <div class="water-circle">
+                    <div class="water-level" id="water-level" style="height: 0%;"></div>
+                    <div class="water-info">
+                        <span id="current-intake">0</span>
+                        <p class="goal-text">/ <span id="daily-goal">2000</span> ml</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-add">
+                <button class="add-water-btn" data-amount="250">
+                    <ion-icon name="water"></ion-icon> +250ml
+                </button>
+                <button class="add-water-btn" data-amount="500">
+                    <ion-icon name="water"></ion-icon> +500ml
+                </button>
+            </div>
+
+            <div class="settings-card">
+                <h3>Smart Settings</h3>
+
+                <div class="setting-item">
+                    <label>Activity Level</label>
+                    <select id="activity-level">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label>Climate</label>
+                    <select id="climate">
+                        <option value="cool">Cool</option>
+                        <option value="hot">Hot</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label>Reminders</label>
+                    <label class="switch">
+                        <input type="checkbox" id="reminder-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLEEP SECTION -->
+        <section id="sleep-section" class="hidden-section">
+            <div class="sleep-header">
+                <h2>Sleep & Recovery</h2>
+                <p>Rest to perform better.</p>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <ion-icon name="bulb"></ion-icon>
+                </div>
+                <div class="insight-text">
+                    <h4>Recovery Insight</h4>
+                    <p id="recovery-message">Log your activity to get insights.</p>
+                </div>
+            </div>
+
+            <div class="sleep-log-card">
+                <h3>Log Last Night's Sleep</h3>
+
+                <div class="input-group">
+                    <label>Duration (Hours)</label>
+                    <div class="range-container">
+                        <input type="range" id="sleep-duration" min="0" max="12" step="0.5" value="7">
+                        <span id="duration-value">7 hrs</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Quality</label>
+                    <div class="quality-selector">
+                        <button class="quality-btn" data-quality="poor">😴</button>
+                        <button class="quality-btn" data-quality="fair">😐</button>
+                        <button class="quality-btn" data-quality="good">🙂</button>
+                        <button class="quality-btn active" data-quality="excellent">😊</button>
+                    </div>
+                </div>
+
+                <button id="log-sleep-btn" class="primary-btn">Log Sleep</button>
+            </div>
+
+            <div id="last-sleep-display" class="last-sleep-display hidden">
+                <h3>Last Night</h3>
+                <div class="sleep-stat-row">
+                    <div class="sleep-stat">
+                        <ion-icon name="time"></ion-icon>
+                        <span id="last-duration">--</span>
+                    </div>
+                    <div class="sleep-stat">
+                        <ion-icon name="star"></ion-icon>
+                        <span id="last-quality">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS SECTION -->
+        <section id="reports-section" class="hidden-section">
+            <div class="reports-header">
+                <button id="back-home-btn" class="icon-btn"><ion-icon name="arrow-back"></ion-icon></button>
+                <h2>Weekly Report</h2>
+                <div style="width: 24px;"></div> <!-- Spacer -->
+            </div>
+
+            <div class="report-summary">
+                <p class="summary-text">You've been consistent! Your activity levels are up by <span
+                        class="highlight">15%</span> this week.</p>
+            </div>
+
+            <div class="chart-card">
+                <h3>Activity Levels</h3>
+                <div class="bar-chart" id="activity-chart">
+                    <!-- Bars injected by JS -->
+                </div>
+                <div class="chart-labels" id="chart-labels">
+                    <!-- Labels injected by JS -->
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <ion-icon name="bed"></ion-icon>
+                    <h4>Avg Sleep</h4>
+                    <span id="avg-sleep">-- hrs</span>
+                </div>
+                <div class="stat-card">
+                    <ion-icon name="water"></ion-icon>
+                    <h4>Avg Water</h4>
+                    <span id="avg-water">-- ml</span>
+                </div>
+            </div>
+
+            <div class="improvement-card">
+                <h3>Areas to Improve</h3>
+                <ul>
+                    <li><ion-icon name="alert-circle"></ion-icon> Sleep consistency is low on weekends.</li>
+                    <li><ion-icon name="alert-circle"></ion-icon> Hydration dips on busy days.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-target="home-section">
+            <ion-icon name="home"></ion-icon>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" data-target="run-section">
+            <ion-icon name="walk"></ion-icon>
+            <span>Run Fit</span>
+        </button>
+        <button class="nav-item" data-target="bmi-section">
+            <ion-icon name="calculator"></ion-icon>
+            <span>BMI</span>
+        </button>
+        <button class="nav-item" data-target="hydration-section">
+            <ion-icon name="water"></ion-icon>
+            <span>Hydration</span>
+        </button>
+        <button class="nav-item" data-target="sleep-section">
+            <ion-icon name="moon"></ion-icon>
+            <span>Sleep</span>
+        </button>
+    </nav>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
